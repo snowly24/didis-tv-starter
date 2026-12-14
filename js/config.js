@@ -23,7 +23,7 @@ window.DIDI_CONFIG = {
     passwordHash: "f37681b56f8e730b52230e03dd2082ff51a6710f1b93cd344521f8ac05275558",  // Didi's birthday
     passwordHint: "Your birthday ;)",
     welcomeMessage: "[Signal found ♡ Welcome, Didi]",
-    creditsFrom: "[my name]"
+    creditsFrom: "best of best friends <3"
   },
 
   /* ---------- Words shown on the TV and the Lock screen ---------- */
@@ -68,7 +68,7 @@ window.DIDI_CONFIG = {
      The "Produced by" name is site.creditsFrom (top of this file). */
   credits: {
     starring: "Starring",
-    star: "Didi",
+    stars: ["Yotsy", "Ivanchi", "Chefo", "Didak", "Dido", "Moni", "Gaby"],   // listed under "Starring"
     withLove: "with love from",
     producedBy: "Produced by",
     ending: "happy birthday, sunshine ♡",

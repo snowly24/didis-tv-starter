@@ -134,7 +134,7 @@ Use these for style and layout ideas only. **Don't copy any text, titles, logos 
   - Small fixed offset (±10–20 px horizontal, ±1° rotation) taken from config, so it looks hand-stacked but identical on every visit.
   - The seven together must feel like one collection.
 - **Idle:** each tape floats 3–6 px, with a tiny tilt, on its own rhythm (~3–4 s, staggered, not in sync). Clearly visible, but calm.
-- **Hover (desktop):** the tape slides out ~20 px, lifts (`translateY(-4px)`, bigger soft shadow), straightens to 0°, and a small handwritten tag or sticker peeks out: "from `[Friend]` ♡". The other tapes dim slightly. Springy 200–300 ms ease-out. Optional: slight 3D tilt following the mouse (max ~5°).
+- **Hover (desktop):** the tape slides out ~20 px, lifts (`translateY(-4px)`, bigger soft shadow), straightens to 0°, and a small handwritten tag or sticker peeks out: "from `[Friend]` ♡" (only if the tape has a friend name; the final tapes have none, so no tag). The other tapes dim slightly. Springy 200–300 ms ease-out. Optional: slight 3D tilt following the mouse (max ~5°).
 - **Click:** the tape slides out of the stack → channel-change static → Player for that tape.
 - Tapes are real `<button>`s: keyboard focus looks like hover, and Enter opens.
 - Tapes already watched get a small "watched ♡" sticker (saved in `localStorage`).
@@ -148,7 +148,7 @@ Desktop layout:
                   [◂ back]                         [next tape ▸]
   [prev tape]   [            BIG TV — video plays here           ]   [next tape]
                 [   ◂◂   ▸/❚❚   ▸▸   ──●────────  00:42 / 02:10  🔊  ⛶   ]
-                         "[Tape title]" · from [Friend] ♡
+                         "[Tape title]"  (· from [Friend] ♡ only if a name is set)
 ```
 
 - Header (3.2).
@@ -162,12 +162,13 @@ Desktop layout:
 - **Above the TV:** "◂ prev tape" on the left (previous tape) and "next tape ▸" on the right, styled as handwritten stickers or washi-tape labels. **Wrap around** (tape 7 → next → tape 1; tape 1 → prev → tape 7).
 - **Switching tapes:** pause the current video → channel-change transition → load and play the new one. Update the URL.
 - **When a video ends:** OSD `STOP ■`, then a card on the screen: "next tape: `[title]` ▸" with a 5 s countdown that plays the next tape (with a cancel button). When every tape has been watched, offer the Credits view instead.
-- Under the TV: tape title and "from `[Friend]` ♡" in handwriting, plus an optional short written message from config.
+- Under the TV: tape title in handwriting, plus "from `[Friend]` ♡" only if the tape has a friend name (the final tapes have none), plus an optional short written message from config.
 - The header's mini TV logo → Shelf (the video stops).
 
 ## 7. View 4 — Credits (`#/credits`, optional, build last)
 
-- The big TV shows movie-style rolling end credits: "Starring Didi", "with love from" + every friend's name, "Produced by `[my name]`", ending with "happy birthday, sunshine ♡".
+- The big TV shows movie-style rolling end credits: "Starring" + the names in `credits.stars` (Yotsy, Ivanchi, Chefo, Didak, Dido, Moni, Gaby), "with love from" + every tape's friend name (left out when no tape has a name, as now), "Produced by" + `site.creditsFrom` ("best of best friends <3"), ending with "happy birthday, sunshine ♡".
+- With reduced motion there's no roll: everything shows at once, shrunk to fit the screen.
 - Reachable after all tapes are watched, and from a small "the end" sticker on the Shelf.
 - Then a "⟲ rewind" button back to the Shelf.
 
@@ -185,14 +186,18 @@ window.DIDI_CONFIG = {
     passwordHash: "[sha-256 of the lowercase password]",
     passwordHint: "[HINT]",
     welcomeMessage: "[Signal found ♡ Welcome, Didi]",
-    creditsFrom: "[my name]"
+    creditsFrom: "best of best friends <3"   // "Produced by" line in the credits
+  },
+  credits: {
+    stars: ["Yotsy", "Ivanchi", "Chefo", "Didak", "Dido", "Moni", "Gaby"]   // "Starring" list
+    // … other credits texts
   },
   tapes: [
     {
       id: 1,
-      title: "[Tape title]",
-      from: "[Friend name]",
-      year: "[2016]",                    // the year this friend met Didi
+      title: "Hotel",
+      from: "",                          // friend name; "" = no name shown anywhere
+      year: "2026",                      // the year the video was made (2026 on all tapes)
       code: "T-120",
       video: "videos/tape-1.mp4",
       poster: "videos/tape-1.jpg",
@@ -201,7 +206,7 @@ window.DIDI_CONFIG = {
       shell: "cocoa",                     // cocoa | pink-clear | cream
       stack: { offsetX: -12, rotate: -1 } // hand-stacked look
     }
-    // … tapes 2–6
+    // … tapes 2–7: Mida, Lider, Zdrave, Schupena samolichnost, Blagodarna, Drugarche po chin
   ]
 };
 ```
@@ -243,7 +248,7 @@ Tasteful and smooth. Quality over quantity.
 - Must look great on: **iPhone portrait (375–430 px wide), which is probably how Didi will open it**, tablet, laptop (1280–1440 px) and large desktop (1920 px).
 - **Mobile:**
   - Lock: TV + VCR scaled to fit the width, no horizontal scroll. The on-screen keyboard must not hide the password input.
-  - Shelf: tapes ~92% of the width, titles still readable (min ~18 px), friend name always visible (no hover on touch). One tap opens a tape.
+  - Shelf: tapes ~92% of the width, titles still readable (min ~18 px; a title too long for one line at 18 px wraps onto two lines), friend name always visible if set (no hover on touch). One tap opens a tape.
   - Player: TV full width at the top, controls below it, then the previous/next tapes side by side below that. Back/next buttons stay above the TV. Nice to have: swipe left/right on the screen to change tapes.
 - Touch targets at least 44 px.
 - Everything clickable is a real `<button>` or link with an `aria-label` where needed. Visible focus style (e.g. a dashed rose outline like stitching).

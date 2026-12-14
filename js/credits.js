@@ -43,7 +43,7 @@
       names.forEach(function (n) { b.appendChild(el("p", "roll__name" + (big ? " roll__name--big" : ""), n)); });
       roll.appendChild(b);
     }
-    block(C.starring, [C.star], true);
+    block(C.starring, C.stars, true);
     var friends = friendNames();
     if (friends.length) block(C.withLove, friends, false);
     block(C.producedBy, [CFG.site.creditsFrom], false);
@@ -81,6 +81,9 @@
       if (reducedMotion()) {
         // No rolling: names shown still, then a fade to the last line
         roll.classList.add("is-still");
+        // Shrink the still list so it always fits on the screen (CSS default .62)
+        var fitScale = (screenBox.getBoundingClientRect().height * 0.88) / roll.offsetHeight;
+        if (fitScale < 0.62) roll.style.transform = "scale(" + fitScale + ")";
         rewind.hidden = false;
         timers.push(setTimeout(function () {
           roll.classList.add("is-done");

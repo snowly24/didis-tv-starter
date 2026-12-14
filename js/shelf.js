@@ -129,12 +129,15 @@
     window.addEventListener("resize", onResize);
     requestAnimationFrame(fitAll);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+    /* Label fonts load only once they're used, so fit again when they arrive */
+    if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", onResize);
 
     return {
       el: view,
       header: header,
       unmount: function () {
         window.removeEventListener("resize", onResize);
+        if (document.fonts && document.fonts.removeEventListener) document.fonts.removeEventListener("loadingdone", onResize);
         cancelAnimationFrame(raf);
       }
     };

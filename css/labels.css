@@ -105,6 +105,12 @@
   font-size: max(18px, 5.2cqw);
   line-height: 1.15;
 }
+/* Too long for one line even at the smallest size: two lines instead */
+.tape__title.tape__title--wrap {
+  white-space: normal;
+  line-height: 1.02;
+  text-wrap: balance;
+}
 .tape__year {
   position: relative;
   z-index: 1;

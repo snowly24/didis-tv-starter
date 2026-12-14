@@ -44,7 +44,8 @@
       roll.appendChild(b);
     }
     block(C.starring, [C.star], true);
-    block(C.withLove, friendNames(), false);
+    var friends = friendNames();
+    if (friends.length) block(C.withLove, friends, false);
     block(C.producedBy, [CFG.site.creditsFrom], false);
     screenBox.appendChild(roll);
     var ending = el("p", "roll__end", C.ending);

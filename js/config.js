@@ -63,7 +63,8 @@ window.DIDI_CONFIG = {
   },
 
   /* ---------- End credits (rolling on the TV) ----------
-     Friend names come from the tapes below, in tape order.
+     Friend names come from the tapes below, in tape order
+     (the "with love from" part is left out if no tape has a name).
      The "Produced by" name is site.creditsFrom (top of this file). */
   credits: {
     starring: "Starring",
@@ -108,8 +109,8 @@ window.DIDI_CONFIG = {
 
   /* ---------- The 7 tapes, top of the stack first ----------
      title     : big text on the label
-     from      : the friend who made the video
-     year      : the year this friend met Didi
+     from      : the friend who made the video (leave "" for no name)
+     year      : the year the video was made
      code      : small tape code on the left (T-120, E-180, SP …)
      video     : the video file in the videos/ folder
      poster    : a still image from the video (optional)
@@ -125,9 +126,9 @@ window.DIDI_CONFIG = {
   tapes: [
     {
       id: 1,
-      title: "[Tape title 1]",
-      from: "[Friend name 1]",
-      year: "[2016]",
+      title: "Hotel",
+      from: "",
+      year: "2026",
       code: "T-120",
       video: "videos/tape-1.mp4",
       poster: "videos/tape-1.jpg",
@@ -138,9 +139,9 @@ window.DIDI_CONFIG = {
     },
     {
       id: 2,
-      title: "[Tape title 2]",
-      from: "[Friend name 2]",
-      year: "[2018]",
+      title: "Mida",
+      from: "",
+      year: "2026",
       code: "E-240",
       video: "videos/tape-2.mp4",
       poster: "videos/tape-2.jpg",
@@ -151,9 +152,9 @@ window.DIDI_CONFIG = {
     },
     {
       id: 3,
-      title: "[Tape title 3]",
-      from: "[Friend name 3]",
-      year: "[2012]",
+      title: "Lider",
+      from: "",
+      year: "2026",
       code: "T-180",
       video: "videos/tape-3.mp4",
       poster: "videos/tape-3.jpg",
@@ -164,9 +165,9 @@ window.DIDI_CONFIG = {
     },
     {
       id: 4,
-      title: "[Tape title 4]",
-      from: "[Friend name 4]",
-      year: "[2019]",
+      title: "Zdrave",
+      from: "",
+      year: "2026",
       code: "SP",
       video: "videos/tape-4.mp4",
       poster: "videos/tape-4.jpg",
@@ -177,9 +178,9 @@ window.DIDI_CONFIG = {
     },
     {
       id: 5,
-      title: "[Tape title 5]",
-      from: "[Friend name 5]",
-      year: "[2015]",
+      title: "Schupena samolichnost",
+      from: "",
+      year: "2026",
       code: "T-160",
       video: "videos/tape-5.mp4",
       poster: "videos/tape-5.jpg",
@@ -190,9 +191,9 @@ window.DIDI_CONFIG = {
     },
     {
       id: 6,
-      title: "[Tape title 6]",
-      from: "[Friend name 6]",
-      year: "[2021]",
+      title: "Blagodarna",
+      from: "",
+      year: "2026",
       code: "E-180",
       video: "videos/tape-6.mp4",
       poster: "videos/tape-6.jpg",
@@ -203,9 +204,9 @@ window.DIDI_CONFIG = {
     },
     {
       id: 7,
-      title: "[Tape title 7]",
-      from: "[Friend name 7]",
-      year: "[2020]",
+      title: "Drugarche po chin",
+      from: "",
+      year: "2026",
       code: "E-120",
       video: "videos/tape-7.mp4",
       poster: "videos/tape-7.jpg",

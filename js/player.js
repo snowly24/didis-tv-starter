@@ -222,6 +222,7 @@
       capTitle.textContent = tape.title;
       capFrom.textContent = CFG.shelf.from + " " + tape.from + " ";
       capFrom.appendChild(Icons.el("heart", "player__heart"));
+      capFrom.hidden = !tape.from;
       capMsg.textContent = tape.message || "";
       capMsg.hidden = !tape.message;
       var p = neighbour(tape.id, -1), n = neighbour(tape.id, 1);

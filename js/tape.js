@@ -72,7 +72,7 @@
     var btn = el("button", "tape tape--" + (tape.shell || "cocoa") + " label--" + tape.labelStyle);
     btn.type = "button";
     btn.setAttribute("data-id", tape.id);
-    btn.setAttribute("aria-label", tape.title + " — " + CFG.shelf.from + " " + tape.from);
+    btn.setAttribute("aria-label", tape.from ? tape.title + " — " + CFG.shelf.from + " " + tape.from : tape.title);
 
     var shell = el("span", "tape__shell");
     shell.setAttribute("aria-hidden", "true");
@@ -88,7 +88,7 @@
     from.textContent = CFG.shelf.from + " " + tape.from + " ";
     from.appendChild(icon("heart", "tape__from-heart"));
     text.appendChild(title);
-    text.appendChild(from);
+    if (tape.from) text.appendChild(from);   // no name → no "from" line
 
     label.appendChild(deco);
     label.appendChild(text);
@@ -111,15 +111,17 @@
     watched.textContent = CFG.shelf.watched + " ";
     watched.appendChild(icon("heart", "tape__watched-heart"));
 
-    btn.appendChild(tag);
+    if (tape.from) btn.appendChild(tag);     // no name → no hover tag
     btn.appendChild(shell);
     btn.appendChild(watched);
 
     function refreshWatched() { btn.classList.toggle("is-watched", isWatched(tape.id)); }
     refreshWatched();
 
-    /* Shrink a long title until it fits (never below 18px) */
+    /* Shrink a long title until it fits (never below 18px).
+       If it still doesn't fit at 18px, it wraps onto two lines. */
     function fit() {
+      title.classList.remove("tape__title--wrap");
       title.style.fontSize = "";
       var size = parseFloat(getComputedStyle(title).fontSize);
       var guard = 40;
@@ -127,6 +129,7 @@
         size = Math.max(MIN_TITLE_PX, size - 1);
         title.style.fontSize = size + "px";
       }
+      if (title.scrollWidth > title.clientWidth + 1) title.classList.add("tape__title--wrap");
     }
 
     return { el: btn, fit: fit, refreshWatched: refreshWatched, tape: tape };

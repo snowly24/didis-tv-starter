@@ -1,8 +1,8 @@
 /* =========================================================
    App: hash router + view switching.
-   Routes: #/ (lock) · #/shelf · #/tape/1…6 · #/credits
+   Routes: #/ (lock) · #/shelf · #/tape/1…7 · #/credits
    While locked, any route shows the Lock view first; after
-   unlocking, the visitor lands where they were going.
+   unlocking, the visitor always lands on the Shelf (all tapes).
    ========================================================= */
 (function () {
   var CFG = window.DIDI_CONFIG;
@@ -102,8 +102,8 @@
     /* Called by the Lock view once its zoom has covered the screen */
     unlock: function () {
       setUnlocked(true);
-      var route = parse(location.hash);
-      if (route.name === "lock" || route.name === "unknown") location.replace("#/shelf");
+      // Always start on the Shelf, whatever link was opened
+      location.replace("#/shelf");
       render();
       document.documentElement.classList.remove("is-zooming");
       return fadeFlash(0, 650);
